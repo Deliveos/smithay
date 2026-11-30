@@ -210,8 +210,7 @@ where
                 });
             }
             wl_surface::Request::Damage { x, y, width, height } => {
-                // Like damage_buffer below: a Size can't be negative.
-                if width < 0 || height < 0 {
+                if width <= 0 || height <= 0 {
                     return;
                 }
 
@@ -307,7 +306,7 @@ where
                 }
             }
             wl_surface::Request::DamageBuffer { x, y, width, height } => {
-                if width < 0 || height < 0 {
+                if width <= 0 || height <= 0 {
                     return;
                 }
 
